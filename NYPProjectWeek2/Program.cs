@@ -57,7 +57,7 @@ class Klima : Cihaz, IAyarlanabilir<double>
         get => _hedefSicaklik;
         set
         {
-            if (value > 16.0 || value < 30.0)
+            if (value < 16.0 || value > 30.0)
             {
                 throw new ArgumentException("Klima sıcaklık ayarı kabul edilen aralıkta değil!");
             }
@@ -65,7 +65,7 @@ class Klima : Cihaz, IAyarlanabilir<double>
         }
     }
 
-    public Klima(string kimlik, string ad, int hedefSicaklik) : base (kimlik, ad)
+    public Klima(string kimlik, string ad, double hedefSicaklik) : base (kimlik, ad)
     {
         HedefSicaklik = hedefSicaklik;
     }
@@ -178,6 +178,8 @@ class Program
     static void Main()
     {
         var cihazListesi = new List<Cihaz>();
+        Klima klima1 = new Klima("1", "Klima1", 20.0);
+        klima1.BilgileriGoster();
         
     }
 }
